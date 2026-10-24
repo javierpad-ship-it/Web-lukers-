@@ -221,6 +221,94 @@
 .cat-card__label b { display: block; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.05; letter-spacing: -0.02em; }
 .cat-card__label span { font-size: .85rem; opacity: .92; }
 
+/* ---------- Perchero de categorías ----------
+   Las tarjetas cuelgan de una barra. Cada percha gira desde el punto donde
+   el gancho toca la barra; js/perchero.js escribe el ángulo en --giro.
+   Geometría del gancho (viewBox 120x40): la curva rodea un punto en
+   (66, 12). Con el gancho al 64 % del ancho, ese punto queda al 53,2 % en
+   horizontal, y subiendo el SVG un 6,4 % del ancho cae justo en el borde
+   superior de la percha: ahí van la barra y el eje de giro. */
+.perchero__barra {
+  --gancho-w: 64%;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-6);
+  margin: 0;
+  padding: var(--s-6) 0 var(--s-5);
+  list-style: none;
+}
+.perchero__barra::before {          /* la barra */
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--s-4));
+  right: calc(-1 * var(--s-4));
+  top: var(--s-6);
+  height: 8px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(to bottom, var(--line), var(--line-strong) 60%, var(--text-faint));
+  box-shadow: 0 2px 4px rgba(33,33,33,.12);
+}
+.percha {
+  position: relative;
+  transform-origin: 53.2% 0;
+  transform: rotate(var(--giro, 0deg));
+  will-change: transform;
+}
+.percha__gancho {
+  display: block;
+  width: var(--gancho-w);
+  margin: -6.4% auto 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  position: relative;
+  z-index: 1;                       /* el gancho por delante de la barra */
+}
+.percha .cat-card {
+  margin-top: -3px;
+  box-shadow: var(--sh-2);
+  transition: box-shadow var(--t);
+}
+.percha .cat-card:hover { box-shadow: var(--sh-3); }
+.percha .cat-card:hover .media > img { transform: scale(1.04); }
+
+/* Móvil: el perchero se desliza de lado, una prenda tras otra. */
+@media (max-width: 47.99rem) {
+  .perchero { margin-inline: calc(-1 * var(--gutter)); }
+  .perchero__barra {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(72vw, 17rem);
+    gap: var(--s-5);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter);
+    padding-bottom: var(--s-6);
+    scrollbar-width: none;
+  }
+  .perchero__barra::-webkit-scrollbar { display: none; }
+  /* La barra tiene que recorrer todo el contenido desplazable, y un
+     elemento absoluto solo cubriría lo visible. Como fondo con
+     `background-attachment: local` se desplaza junto con las perchas. */
+  .perchero__barra::before { display: none; }
+  .perchero__barra {
+    background: linear-gradient(to bottom, var(--line), var(--line-strong) 60%, var(--text-faint))
+                0 calc(var(--s-6) - 4px) / 100% 8px no-repeat local;
+  }
+  .percha { scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .percha { transform: none; will-change: auto; }
+}
+
 /* ---------- Marcas ---------- */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee + .marquee { margin-top: var(--s-3); }

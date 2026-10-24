@@ -200,31 +200,49 @@
            mujer con traje dice «formal» y dice «mujer» a la vez. Por eso cada
            hueco pide una persona distinta, y entre los cuatro salen mujer,
            hombre y niños. Los textos de abajo lo detallan en el panel. -->
-      <div class="grid grid-4 reveal">
-        <a class="cat-card card--hover" href="#tiendas">
-          <div class="media media--4x5 media--scrim" data-slot="cat_formal">
-            <div class="media__placeholder"><span class="brillo" aria-hidden="true"></span><span>Formal</span></div>
-          </div>
-          <div class="cat-card__label"><b>Formal</b><span>Ternos, camisas y sastrería</span></div>
-        </a>
-        <a class="cat-card card--hover" href="#tiendas">
-          <div class="media media--4x5 media--scrim" data-slot="cat_casual">
-            <div class="media__placeholder"><span class="brillo brillo--turquesa" aria-hidden="true"></span><span>Casual</span></div>
-          </div>
-          <div class="cat-card__label"><b>Casual</b><span>Jeans, polos y casacas</span></div>
-        </a>
-        <a class="cat-card card--hover" href="#tiendas">
-          <div class="media media--4x5 media--scrim" data-slot="cat_urbano">
-            <div class="media__placeholder"><span class="brillo brillo--lila" aria-hidden="true"></span><span>Urbano</span></div>
-          </div>
-          <div class="cat-card__label"><b>Urbano</b><span>Streetwear y marcas de calle</span></div>
-        </a>
-        <a class="cat-card card--hover" href="#tiendas">
-          <div class="media media--4x5 media--scrim" data-slot="cat_deportivo">
-            <div class="media__placeholder"><span class="brillo brillo--rosa" aria-hidden="true"></span><span>Deportivo</span></div>
-          </div>
-          <div class="cat-card__label"><b>Deportivo</b><span>Zapatillas y ropa de entreno</span></div>
-        </a>
+      <!-- Perchero: las cuatro tarjetas cuelgan de una barra y se balancean al
+           pasar el cursor por encima (como pasar la mano por la ropa) o al
+           deslizar el perchero en el móvil. El movimiento lo pone
+           js/perchero.js; sin JS o con «reducir movimiento» se ven quietas. -->
+      <div class="perchero reveal" data-perchero>
+        <ul class="perchero__barra" role="list">
+          <li class="percha">
+            <svg class="percha__gancho" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path d="M60 23V12a6 6 0 0 1 12 0"/><path d="M60 22 10 36.5c-3 .9-2.4 3.5.7 3.5h98.6c3.1 0 3.7-2.6.7-3.5L60 22Z"/></svg>
+            <a class="cat-card" href="#tiendas">
+              <div class="media media--4x5 media--scrim" data-slot="cat_formal">
+                <div class="media__placeholder"><span class="brillo" aria-hidden="true"></span><span>Formal</span></div>
+              </div>
+              <div class="cat-card__label"><b>Formal</b><span>Ternos, camisas y sastrería</span></div>
+            </a>
+          </li>
+          <li class="percha">
+            <svg class="percha__gancho" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path d="M60 23V12a6 6 0 0 1 12 0"/><path d="M60 22 10 36.5c-3 .9-2.4 3.5.7 3.5h98.6c3.1 0 3.7-2.6.7-3.5L60 22Z"/></svg>
+            <a class="cat-card" href="#tiendas">
+              <div class="media media--4x5 media--scrim" data-slot="cat_casual">
+                <div class="media__placeholder"><span class="brillo brillo--turquesa" aria-hidden="true"></span><span>Casual</span></div>
+              </div>
+              <div class="cat-card__label"><b>Casual</b><span>Jeans, polos y casacas</span></div>
+            </a>
+          </li>
+          <li class="percha">
+            <svg class="percha__gancho" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path d="M60 23V12a6 6 0 0 1 12 0"/><path d="M60 22 10 36.5c-3 .9-2.4 3.5.7 3.5h98.6c3.1 0 3.7-2.6.7-3.5L60 22Z"/></svg>
+            <a class="cat-card" href="#tiendas">
+              <div class="media media--4x5 media--scrim" data-slot="cat_urbano">
+                <div class="media__placeholder"><span class="brillo brillo--lila" aria-hidden="true"></span><span>Urbano</span></div>
+              </div>
+              <div class="cat-card__label"><b>Urbano</b><span>Streetwear y marcas de calle</span></div>
+            </a>
+          </li>
+          <li class="percha">
+            <svg class="percha__gancho" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path d="M60 23V12a6 6 0 0 1 12 0"/><path d="M60 22 10 36.5c-3 .9-2.4 3.5.7 3.5h98.6c3.1 0 3.7-2.6.7-3.5L60 22Z"/></svg>
+            <a class="cat-card" href="#tiendas">
+              <div class="media media--4x5 media--scrim" data-slot="cat_deportivo">
+                <div class="media__placeholder"><span class="brillo brillo--rosa" aria-hidden="true"></span><span>Deportivo</span></div>
+              </div>
+              <div class="cat-card__label"><b>Deportivo</b><span>Zapatillas y ropa de entreno</span></div>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -544,5 +562,6 @@
 <script src="js/ui.js"></script>
 <script src="js/reveal.js"></script>
 <script src="js/site.js"></script>
+<script src="js/perchero.js"></script>
 </body>
 </html>
