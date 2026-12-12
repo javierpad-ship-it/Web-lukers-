@@ -4,7 +4,8 @@
 
    Manual de marca 2024:
    · Azul #008CFF domina. Crema #EFEFE8 como fondo (nunca blanco puro).
-   · Archivo Black en titulares, Archivo en cuerpo.
+   · Bricolage Grotesque (sustituto web de MD Nichrome): 800 estrecha en
+     titulares, 400 en cuerpo.
    · El brillo ✦ es el hilo conductor.
    · Rojo y amarillo SOLO en material de remate, jamás institucional.
    ============================================================ */
@@ -69,8 +70,11 @@
   --sh-azul: 0 8px 24px rgba(0,140,255,.28);
 
   /* Tipografía */
-  --font:  "Archivo", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --font-display: "Archivo Black", "Archivo", "Arial Black", Arial, sans-serif;
+  /* MD Nichrome es la oficial, pero es comercial y no está en el repo.
+     Sustituto que fija el skill de marca para web: Bricolage Grotesque.
+     «Dark» de Nichrome ≈ peso 800 con ancho 85 %. */
+  --font:  "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
 
   --ease: cubic-bezier(.4, 0, .2, 1);
   --t:    .24s var(--ease);
@@ -145,7 +149,8 @@ ul, ol { list-style: none; padding: 0; }
 */
 .display-1, .display-2, .display-3, h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 400;          /* Archivo Black ya es ultra pesada */
+  font-weight: 800;
+  font-stretch: 85%;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -153,12 +158,12 @@ ul, ol { list-style: none; padding: 0; }
 .display-1, h1 {
   font-size: clamp(2.9rem, 6vw, 5.5rem);
   line-height: .92;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 .display-2, h2 {
   font-size: clamp(2.1rem, 4.4vw, 3.4rem);
   line-height: 1;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.018em;
 }
 .display-3, h3 {
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
@@ -293,20 +298,9 @@ p { max-width: 68ch; }
   height: var(--brillo-size);
   flex: 0 0 auto;
   background: var(--brillo-color);
-  -webkit-mask-image: radial-gradient(circle at 0 0, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 100% 0, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 0 100%, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 100% 100%, transparent 70%, #000 70.6%);
-  mask-image: radial-gradient(circle at 0 0, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 100% 0, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 0 100%, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 100% 100%, transparent 70%, #000 70.6%);
-  -webkit-mask-size: 50% 50%;
-  mask-size: 50% 50%;
-  -webkit-mask-position: 0 0, 100% 0, 0 100%, 100% 100%;
-  mask-position: 0 0, 100% 0, 0 100%, 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+  /* Curva del brillo del brandbook (la misma del skill de marca). */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C53 26 74 47 100 50C74 53 53 74 50 100C47 74 26 53 0 50C26 47 47 26 50 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C53 26 74 47 100 50C74 53 53 74 50 100C47 74 26 53 0 50C26 47 47 26 50 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .brillo--verde    { --brillo-color: var(--verde); }
 .brillo--turquesa { --brillo-color: var(--turquesa); }
@@ -334,20 +328,9 @@ p { max-width: 68ch; }
   top: -13px;
   left: -13px;
   background: var(--accent);
-  -webkit-mask-image: radial-gradient(circle at 0 0, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 100% 0, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 0 100%, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 100% 100%, transparent 70%, #000 70.6%);
-  mask-image: radial-gradient(circle at 0 0, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 100% 0, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 0 100%, transparent 70%, #000 70.6%),
-              radial-gradient(circle at 100% 100%, transparent 70%, #000 70.6%);
-  -webkit-mask-size: 50% 50%;
-  mask-size: 50% 50%;
-  -webkit-mask-position: 0 0, 100% 0, 0 100%, 100% 100%;
-  mask-position: 0 0, 100% 0, 0 100%, 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+  /* Curva del brillo del brandbook (la misma del skill de marca). */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C53 26 74 47 100 50C74 53 53 74 50 100C47 74 26 53 0 50C26 47 47 26 50 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C53 26 74 47 100 50C74 53 53 74 50 100C47 74 26 53 0 50C26 47 47 26 50 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .brillo-box--br::before { top: auto; left: auto; bottom: -13px; right: -13px; }
 

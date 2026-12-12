@@ -7,6 +7,7 @@
   <title>Lukers — Ropa de marca original a buen precio en Perú</title>
   <meta name="description" content="Más de 60 marcas originales de USA y Europa con hasta 80% de descuento en tus marcas favoritas. Encuentra tu tienda Lukers en Lima, Trujillo, Chiclayo, Tarapoto e Iquitos." />
   <link rel="canonical" href="https://lukers.pe/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 
   <!-- Cómo se ve el enlace al compartirlo por WhatsApp, Instagram o Facebook -->
   <meta property="og:type" content="website" />
@@ -21,10 +22,12 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#008CFF" />
 
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" href="assets/simbolo_LL_fondo_azul.png" />
+  <link rel="apple-touch-icon" href="assets/simbolo_LL_fondo_azul.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/site.css" />
 
@@ -33,21 +36,52 @@
     document.documentElement.classList.add("js-reveal");
   </script>
 
-  <!-- Le explica a Google qué es Lukers -->
+  <!-- Le explica a Google y a los asistentes de IA qué es Lukers. Un solo
+       grafo: la organización, su sitio web y la empresa a la que pertenece.
+       Las preguntas frecuentes (FAQPage) y las tiendas las añade el
+       servidor a partir del propio HTML. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Lukers",
-    "url": "https://lukers.pe/",
-    "logo": "https://lukers.pe/assets/logo_azul_transparente.png",
-    "slogan": "Mejores marcas, mejores precios",
-    "description": "Cadena peruana de tiendas de ropa de marca original a buen precio.",
-    "foundingDate": "2001",
-    "areaServed": "PE",
-    "sameAs": [
-      "https://www.facebook.com/Lukers.pe/",
-      "https://www.instagram.com/lukers.pe/"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://lukers.pe/#organizacion",
+        "name": "Lukers",
+        "url": "https://lukers.pe/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://lukers.pe/assets/logo_azul_transparente.png"
+        },
+        "image": "https://lukers.pe/assets/og-lukers.png",
+        "slogan": "Mejores marcas, mejores precios",
+        "description": "Cadena peruana de tiendas off price de ropa de marca original. Más de 60 marcas originales de USA y Europa con hasta 80% de descuento, en 10 tiendas en Lima, Trujillo, Chiclayo, Tarapoto e Iquitos.",
+        "foundingDate": "2001",
+        "foundingLocation": { "@type": "Place", "name": "Lima, Perú" },
+        "parentOrganization": { "@type": "Organization", "name": "Corporación Jeruth" },
+        "areaServed": { "@type": "Country", "name": "Perú" },
+        "knowsAbout": ["Ropa de marca original", "Outlet de ropa", "Off price", "Moda formal", "Moda casual", "Ropa urbana", "Ropa deportiva"],
+        "email": "hola@lukers.pe",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "email": "hola@lukers.pe",
+          "availableLanguage": "es",
+          "areaServed": "PE"
+        },
+        "sameAs": [
+          "https://www.facebook.com/Lukers.pe/",
+          "https://www.instagram.com/lukers.pe/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://lukers.pe/#sitio",
+        "url": "https://lukers.pe/",
+        "name": "Lukers",
+        "inLanguage": "es-PE",
+        "publisher": { "@id": "https://lukers.pe/#organizacion" }
+      }
     ]
   }
   </script>
@@ -434,6 +468,55 @@
   </section>
 
   <!-- ========================= NEWSLETTER ========================= -->
+  <!-- ========================= PREGUNTAS FRECUENTES =========================
+       Responde en una frase lo que la gente pregunta a Google y a los
+       asistentes de IA (ChatGPT, Gemini, Perplexity). El servidor convierte
+       ESTOS textos en datos estructurados FAQPage y en /llms.txt, así que
+       lo que se lee aquí y lo que leen los buscadores es siempre lo mismo.
+       Solo datos que ya publica la web: nada inventado. -->
+  <section class="section section--sunken" id="preguntas">
+    <div class="container faq">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="brillo" aria-hidden="true"></span> Preguntas frecuentes</span>
+        <h2>Lo que los Lukers nos preguntan</h2>
+      </div>
+      <div class="faq__lista reveal">
+        <details class="faq__item">
+          <summary><h3>¿Qué es Lukers?</h3></summary>
+          <p>Lukers es una cadena peruana de tiendas <i lang="en">off price</i> de ropa de marca original, parte de Corporación Jeruth. Abrimos nuestra primera tienda en Lima en 2001 con una idea simple: mejores marcas, mejores precios.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>¿La ropa de Lukers es original?</h3></summary>
+          <p>Sí. Todas las prendas son de marcas originales de USA y Europa, y la autenticidad está garantizada al 100&nbsp;%. Además, puedes revisar cada prenda en la tienda antes de llevártela.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>¿Cuánto descuento tiene Lukers?</h3></summary>
+          <p>Encuentras tus marcas favoritas con hasta 80&nbsp;% de descuento. Trabajamos sin intermediarios para que la calidad de las grandes marcas esté al alcance de todos.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>¿Qué marcas y qué tipo de ropa venden?</h3></summary>
+          <p>Más de 60 marcas originales en cuatro estilos: formal, casual, urbano y deportivo, para mujer, hombre y niños. Las marcas que tenemos hoy están en la sección <a href="#marcas">Marcas</a>.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>¿Dónde hay tiendas Lukers?</h3></summary>
+          <p>Tenemos 10 tiendas en el Perú: en Lima y en Trujillo, Chiclayo, Tarapoto e Iquitos. La más moderna es Lukers Jr. de la Unión, en el Centro Histórico de Lima. Direcciones y cómo llegar, en <a href="#tiendas">Tiendas</a>.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>¿Cuál es el horario de atención?</h3></summary>
+          <p>De lunes a domingo, de 10:00 a.&nbsp;m. a 10:00 p.&nbsp;m. Algunas tiendas tienen horario propio: lo indica la ficha de cada una en <a href="#tiendas">Tiendas</a>.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>¿Cómo puedo vender mi marca en Lukers?</h3></summary>
+          <p>Trabajamos con marcas y distribuidores de USA, Europa y Perú. Escríbenos a <a href="mailto:hola@lukers.pe?subject=Propuesta%20comercial%20para%20Lukers">hola@lukers.pe</a> con tu propuesta, tu catálogo y tus condiciones comerciales.</p>
+        </details>
+        <details class="faq__item">
+          <summary><h3>¿Cómo puedo trabajar en Lukers?</h3></summary>
+          <p>Postula a la tienda más cercana a ti desde <a href="/trabaja">Trabaja con nosotros</a>. Buscamos personas con energía, vocación de servicio y ganas de crecer.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ========================= CONTACTO ========================= -->
   <section class="section" id="contacto">
     <div class="container">

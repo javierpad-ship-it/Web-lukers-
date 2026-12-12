@@ -1438,3 +1438,34 @@ Para que no se lea como una omisión:
    **Lukers** con RR.HH.
 9. ¿Existía lukers.pe antes con otra estructura de URLs que exija redirecciones
    301? → **Lukers**.
+
+---
+
+## Anexo — SEO para buscadores con IA (GEO), diciembre 2026
+
+Objetivo: que ChatGPT, Gemini, Perplexity, Copilot y Claude puedan citar a
+Lukers cuando alguien pregunta «dónde comprar ropa de marca original barata en
+Lima» o «¿Lukers vende ropa original?».
+
+**Implementado**
+
+| Pieza | Dónde | Qué hace |
+|---|---|---|
+| Sección «Preguntas frecuentes» | `index.html` `#preguntas` | Ocho respuestas cortas y autocontenidas, con `<details>` nativo (el texto está en el HTML aunque esté plegado). Solo datos que la web ya publica. |
+| `FAQPage` JSON-LD | `server/server.js` `faqJsonLd()` | Se genera a partir del HTML de `#preguntas`: lo que lee la persona y lo que lee el buscador nunca divergen. |
+| `Organization` + `WebSite` en un `@graph` | `index.html` `<head>` | `@id` estables, `parentOrganization` Corporación Jeruth, `foundingDate`/`foundingLocation`, `contactPoint`, `knowsAbout`, `sameAs`. |
+| `/llms.txt` | `server/server.js` | Ficha en Markdown para asistentes (formato llmstxt.org): resumen, páginas, FAQ y contacto. Las direcciones solo salen con `TIENDAS_VERIFICADAS=1`. |
+| Robots de IA permitidos explícitamente | `/robots.txt` | GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended y bingbot, con las mismas rutas privadas bloqueadas. |
+| `meta robots` con `max-snippet:-1, max-image-preview:large` | `index.html` | Permite fragmentos y vistas previas grandes en Google y en sus respuestas con IA. |
+
+**Pendiente de Lukers (lo que más pesa en GEO y no se puede inventar)**
+
+1. Fichas de Google Business Profile verificadas y `TIENDAS_VERIFICADAS=1` en
+   Railway: activa las fichas `ClothingStore` y las direcciones en `/llms.txt`.
+2. Lista real de marcas que se pueden nombrar públicamente: los asistentes
+   responden «¿dónde venden Levi's barato?» por nombre de marca.
+3. Nota y número de reseñas de Google (hueco `dato-pendiente` en `#comunidad`).
+4. Teléfono de central.
+5. **Coherencia del descuento:** la web dice «hasta 80 %»; el skill de marca de
+   la organización describe Lukers como «entre 40 % y 70 % debajo del precio del
+   retail tradicional». Hay que fijar una sola cifra y usarla en todos lados.

@@ -472,19 +472,74 @@ function tiendasJsonLd(stores) {
   return `<script type="application/ld+json">${JSON.stringify(fichas)}</script>`;
 }
 
-/** Lee index.html y le inserta las tiendas y sus datos estructurados. */
-function portadaConTiendas() {
-  let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  let stores = [];
+/* ------------------------------------------------------------------ */
+/*  Preguntas frecuentes → datos estructurados y /llms.txt             */
+/*                                                                     */
+/*  Las preguntas se escriben UNA vez, en la sección #preguntas de     */
+/*  index.html. De ahí salen el FAQPage para Google y el resumen que   */
+/*  leen los asistentes de IA, así nunca dicen cosas distintas.        */
+/* ------------------------------------------------------------------ */
+
+function textoPlano(html) {
+  return String(html)
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function preguntasFrecuentes(html) {
+  const re = /<details class="faq__item">\s*<summary><h3>([\s\S]*?)<\/h3><\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g;
+  const lista = [];
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    lista.push({ pregunta: textoPlano(m[1]), respuesta: textoPlano(m[2]) });
+  }
+  return lista;
+}
+
+function faqJsonLd(preguntas) {
+  return `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}/#preguntas`,
+    mainEntity: preguntas.map((q) => ({
+      "@type": "Question",
+      name: q.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: q.respuesta },
+    })),
+  }).replace(/</g, "\\u003c")}</script>`;
+}
+
+/** Tiendas activas, o [] si la base no responde. */
+function tiendasActivas() {
   try {
-    stores = db
+    return db
       .prepare("SELECT id, name, city, address, hours, photo FROM stores WHERE active = 1 ORDER BY sort_order, id")
       .all()
       .map((s) => ({ ...s, photo: s.photo ? `/uploads/${s.photo}` : null }));
   } catch (e) {
     console.error("[portada] no se pudieron leer las tiendas", e);
-    return html; // el JavaScript del navegador seguirá intentándolo
+    return null;
   }
+}
+
+/** Lee index.html y le inserta las tiendas y sus datos estructurados. */
+function portadaConTiendas() {
+  let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+
+  const preguntas = preguntasFrecuentes(html);
+  if (preguntas.length) {
+    html = html.replace("</head>", () => `  ${faqJsonLd(preguntas)}\n</head>`);
+  }
+
+  const stores = tiendasActivas();
+  if (!stores) return html; // el JavaScript del navegador seguirá intentándolo
   if (!stores.length) return html;
 
   const tarjetas = `<div class="tiendas-lista" id="storeGrid" data-servidor="1">${tarjetasDeTienda(stores)}\n        </div>`;
@@ -573,21 +628,96 @@ app.get("/version", (req, res) => {
 });
 
 // robots.txt — le dice a Google qué NO debe indexar.
+/*
+  Los buscadores con IA (ChatGPT, Claude, Perplexity, Gemini, Copilot)
+  usan sus propios robots. «User-agent: *» ya los deja pasar, pero se
+  nombran uno a uno para que quede como decisión explícita: Lukers QUIERE
+  aparecer cuando alguien pregunta «dónde comprar ropa de marca original
+  barata en Lima». Cada grupo repite las rutas privadas porque un robot
+  con grupo propio ignora el de «*».
+*/
+const ROBOTS_IA = [
+  "GPTBot", "OAI-SearchBot", "ChatGPT-User",          // OpenAI
+  "ClaudeBot", "Claude-SearchBot", "Claude-User",     // Anthropic
+  "PerplexityBot", "Perplexity-User",                 // Perplexity
+  "Google-Extended",                                  // Gemini
+  "Applebot-Extended",                                // Apple Intelligence
+  "bingbot",                                          // Copilot y Bing
+];
 app.get("/robots.txt", (req, res) => {
+  const privadas = ["Disallow: /admin", "Disallow: /postulaciones"];
   res.type("text/plain").send(
     [
       "User-agent: *",
-      "Disallow: /admin",
-      "Disallow: /postulaciones",
+      ...privadas,
       // /uploads/ NO se bloquea: ahí viven las fotos de las tiendas y del
       // diseño. Bloquearlas las dejaría fuera de Google Imágenes y le
       // quitaría a Google el contexto visual de cada tienda.
+      "Allow: /",
+      "",
+      ...ROBOTS_IA.map((ua) => `User-agent: ${ua}`),
+      ...privadas,
       "Allow: /",
       "",
       `Sitemap: ${SITE_URL}/sitemap.xml`,
       "",
     ].join("\n")
   );
+});
+
+/*
+  /llms.txt — la ficha de Lukers para asistentes de IA (formato llmstxt.org):
+  Markdown corto con lo esencial y enlaces. Todo sale de lo que ya publica
+  la web (portada, preguntas frecuentes, tiendas), nada se escribe aparte.
+  Las direcciones solo se listan si están verificadas (TIENDAS_VERIFICADAS).
+*/
+app.get("/llms.txt", (req, res) => {
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const preguntas = preguntasFrecuentes(html);
+  const lineas = [
+    "# Lukers",
+    "",
+    "> Cadena peruana de tiendas off price de ropa de marca original, parte de " +
+      "Corporación Jeruth. Más de 60 marcas originales de USA y Europa con hasta " +
+      "80 % de descuento, en 10 tiendas en Lima, Trujillo, Chiclayo, Tarapoto e " +
+      "Iquitos. Lema: «Mejores marcas, mejores precios».",
+    "",
+    "Lukers vende ropa formal, casual, urbana y deportiva para mujer, hombre y niños. " +
+      "Todas las prendas son originales y se pueden revisar en tienda antes de " +
+      "llevarlas. Abrió su primera tienda en Lima en 2001.",
+    "",
+    "## Páginas",
+    "",
+    `- [Portada](${SITE_URL}/): categorías, marcas, tiendas, historia y preguntas frecuentes`,
+    `- [Tiendas](${SITE_URL}/#tiendas): direcciones, horarios y cómo llegar`,
+    `- [Trabaja con nosotros](${SITE_URL}/trabaja): postulación a puestos en tienda`,
+    `- [Privacidad y libro de reclamaciones](${SITE_URL}/privacidad)`,
+    "",
+  ];
+
+  const stores = process.env.TIENDAS_VERIFICADAS === "1" ? tiendasActivas() : null;
+  if (stores && stores.length) {
+    lineas.push("## Tiendas", "");
+    stores.forEach((s) => {
+      lineas.push(`- ${s.name} (${s.city}): ${s.address}. ${s.hours || HORARIO_POR_DEFECTO}`);
+    });
+    lineas.push("");
+  }
+
+  if (preguntas.length) {
+    lineas.push("## Preguntas frecuentes", "");
+    preguntas.forEach((q) => lineas.push(`### ${q.pregunta}`, "", q.respuesta, ""));
+  }
+
+  lineas.push(
+    "## Contacto",
+    "",
+    "- Correo: hola@lukers.pe",
+    "- Instagram: https://www.instagram.com/lukers.pe/",
+    "- Facebook: https://www.facebook.com/Lukers.pe/",
+    ""
+  );
+  res.type("text/plain; charset=utf-8").send(lineas.join("\n"));
 });
 
 /* ----------------------------- Newsletter ------------------------- */

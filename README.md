@@ -5,7 +5,7 @@ Sitio institucional de **Lukers** ("Mejores marcas, mejores precios") con un bac
 - 📬 **Newsletter con base de datos** — formulario de suscripción que guarda los correos en una base de datos SQLite.
 - 🎨 **Panel de administración** (`/admin`) — permite cambiar las imágenes del diseño (portada y categorías) y ver/exportar los suscriptores, protegido con contraseña.
 
-El sitio público sigue aplicando el **manual de marca Lukers 2024** (azul `#008CFF`, crema `#EFEFE8`, tipografía Archivo, el brillo ✦, logos oficiales).
+El sitio público sigue aplicando el **manual de marca Lukers 2024** (azul `#008CFF`, crema `#EFEFE8`, tipografía Bricolage Grotesque como sustituto web de MD Nichrome, el brillo ✦, logos oficiales).
 
 ## 🚀 Cómo ejecutarlo en local
 

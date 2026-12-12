@@ -28,9 +28,9 @@ Elección de paleta según el documento:
 ## Tipografía
 
 La oficial es **MD Nichrome** (comercial, normalmente no instalada). Sustitutos en orden de preferencia:
-- **HTML/web**: Google Fonts `Archivo` — "Archivo Black" o Archivo 800-900 para titulares y precios, Archivo 400-600 para cuerpo. Cargar con `<link>` de Google Fonts.
+- **HTML/web**: Google Fonts `Bricolage Grotesque` (`family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800`) — peso 800 con `font-stretch: 85%` para titulares y precios (≈ Nichrome Dark), 400 para cuerpo, 200 para legales. Es el sustituto que fija el skill de marca Lukers de la organización; antes se usaba Archivo.
 - **PowerPoint/Excel**: "Montserrat" si está disponible; si no, "Arial Black" para titulares y "Arial" para cuerpo (siempre se ven bien en cualquier máquina).
-- **PDF generado por código**: incrustar Archivo/Archivo Black (descargable de Google Fonts).
+- **PDF generado por código**: incrustar Bricolage Grotesque (descargable de Google Fonts).
 
 Jerarquía (imita el uso de MD Nichrome del manual): titulares muy pesados (Black/900), cuerpo regular, legales/notas finas. Genera contraste fuerte entre pesos (Regular+Bold, o Thin+Black). MAYÚSCULAS solo excepcionalmente, para gritar una oferta o componer en bloque.
 
@@ -61,8 +61,8 @@ Cómo usarlo bien:
 
 ### HTML / dashboards / pantallas de sistemas
 - Fondo general crema `#EFEFE8` (no blanco puro); tarjetas pueden ir blancas `#FFFFFF` o crema con borde sutil.
-- Cabecera azul `#008CFF` con `logo_crema_transparente.png` (o texto "Lukers" en Archivo Black crema si el archivo no está disponible) y un ✦.
-- Texto `#212121`; secundario `#424242`. KPIs y números grandes en Archivo Black; el dato más importante puede ir azul.
+- Cabecera azul `#008CFF` con `logo_crema_transparente.png` (o texto "Lukers" en Bricolage Grotesque 800 crema si el archivo no está disponible) y un ✦.
+- Texto `#212121`; secundario `#424242`. KPIs y números grandes en Bricolage Grotesque 800; el dato más importante puede ir azul.
 - Gráficos: serie principal azul `#008CFF`; series secundarias pasteles (turquesa, lila, verde, rosa); evitar rojos/amarillos salvo alertas o contexto de remate. Variaciones negativas pueden usar `#F03D00` con moderación.
 - Botones/acciones primarias: azul con texto crema, esquinas levemente redondeadas. Hover: azul más oscuro (`#0070CC`).
 - Footer o franja inferior opcional con el concepto "Mejores marcas ✦ Mejores precios" en neutros (crema/gris), discreta.

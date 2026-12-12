@@ -199,7 +199,7 @@
 }
 .cifra small { font-size: .78rem; font-weight: 700; }
 .cifra b {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-weight: 800; font-stretch: 85%;
   font-weight: 400;
   font-size: clamp(1.4rem, 2vw, 1.75rem);
   line-height: 1.1;
@@ -218,7 +218,7 @@
   z-index: 2;
   color: var(--crema);
 }
-.cat-card__label b { display: block; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.05; letter-spacing: -0.02em; }
+.cat-card__label b { display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 85%; font-size: 1.3rem; line-height: 1.05; letter-spacing: -0.02em; }
 .cat-card__label span { font-size: .85rem; opacity: .92; }
 
 /* ---------- Perchero de categorías ----------
@@ -309,6 +309,46 @@
   .percha { transform: none; will-change: auto; }
 }
 
+/* ---------- Preguntas frecuentes ----------
+   <details> nativo: se abre con teclado y sin JS, y el texto está en el
+   HTML aunque esté plegado (lo leen Google y los asistentes de IA). */
+.faq { max-width: 56rem; }
+.faq__lista { display: grid; gap: var(--s-3); }
+.faq__item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.faq__item[open] { border-color: transparent; box-shadow: var(--sh-2); }
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--r);
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary h3 { margin: 0; font-size: 1.1rem; line-height: 1.25; letter-spacing: -.01em; }
+/* El indicador es un brillo que gira de vertical a «x» al abrirse. */
+.faq__item summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 4h2v16h-2zM4 11h16v2H4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 4h2v16h-2zM4 11h16v2H4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--t);
+}
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item p { margin: 0; padding: 0 var(--s-5) var(--s-5); color: var(--text-soft); max-width: 65ch; }
+.faq__item p a { color: var(--azul-hover); text-decoration: underline; text-underline-offset: 2px; }
+[data-theme="dark"] .faq__item p a { color: var(--crema); }
+
 /* ---------- Marcas ---------- */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee + .marquee { margin-top: var(--s-3); }
@@ -362,7 +402,7 @@
   -webkit-mask-position: 0 0, 100% 0, 0 100%, 100% 100%; mask-position: 0 0, 100% 0, 0 100%, 100% 100%;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
-.timeline__year { font-family: var(--font-display); font-size: 1.6rem; line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
+.timeline__year { font-family: var(--font-display); font-weight: 800; font-stretch: 85%; font-size: 1.6rem; line-height: 1; letter-spacing: -0.03em; color: var(--accent); }
 .timeline__item p { margin-top: var(--s-2); font-size: .92rem; color: var(--text-soft); }
 
 /* ---------- Valores ---------- */
@@ -453,7 +493,7 @@
   padding-block: var(--s-5);
   border-top: 1px solid rgba(239,239,232,.16);
   display: flex; align-items: center; justify-content: center; gap: var(--s-3);
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-weight: 800; font-stretch: 85%;
   font-size: clamp(1rem, 2vw, 1.35rem);
   letter-spacing: -0.02em;
   color: rgba(239,239,232,.5);
@@ -672,7 +712,7 @@
 .plano__tapa:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; }
 .plano__tapa .brillo { --brillo-size: 2rem; margin-bottom: var(--s-1); }
 .plano__tapa b {
-  font-family: var(--font-display);
+  font-family: var(--font-display); font-weight: 800; font-stretch: 85%;
   font-size: clamp(1.15rem, 2.2vw, 1.5rem);
   letter-spacing: -.02em; line-height: 1.1;
 }
@@ -715,7 +755,7 @@
   text-transform: uppercase; color: var(--azul-hondo);
 }
 .tienda__nombre {
-  font-family: var(--font-display); font-size: 1rem;
+  font-family: var(--font-display); font-weight: 800; font-stretch: 85%; font-size: 1rem;
   line-height: 1.2; letter-spacing: -.02em;
 }
 .tienda__dato {
@@ -744,7 +784,7 @@
 }
 .plano-pie[hidden] { display: none; }
 .plano-pie p { display: grid; gap: .1rem; min-width: 0; }
-.plano-pie b { font-family: var(--font-display); font-size: 1rem; letter-spacing: -.02em; }
+.plano-pie b { font-family: var(--font-display); font-weight: 800; font-stretch: 85%; font-size: 1rem; letter-spacing: -.02em; }
 .plano-pie span { font-size: .8rem; color: var(--text-soft); }
 
 /* ============================================================
